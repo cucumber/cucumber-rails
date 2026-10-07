@@ -32,7 +32,8 @@ jobs:
         ruby: ['3.2', '3.3', '3.4', '4.0']
         gemfile: ['rails_7_0', 'rails_7_1', 'rails_7_2', 'rails_8_0', 'rails_8_1']
         exclude:
-          - { ruby: '3.2', gemfile: 'rails_8_1' } # Unsupported Rails version for Ruby 3.2
+          - { ruby: '3.2', gemfile: 'rails_7_2' } # cucumber-rails matrix rule
+          - { ruby: '3.2', gemfile: 'rails_8_1' } # cucumber-rails matrix rule
           - { ruby: '4.0', gemfile: 'rails_7_0' } # cucumber-rails matrix rule
           - { ruby: '4.0', gemfile: 'rails_7_1' } # cucumber-rails matrix rule
     env:
