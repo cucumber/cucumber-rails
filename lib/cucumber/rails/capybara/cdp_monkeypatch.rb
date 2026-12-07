@@ -24,8 +24,12 @@ module Cucumber
         end
 
         def resolve_storage_origin
-          uri = URI.parse(Capybara.app_host)
-          "#{uri.scheme}://#{uri.host}:#{uri.port}"
+          if ::Capybara.app_host
+            uri = ::URI.parse(::Capybara.app_host)
+            "#{uri.scheme}://#{uri.host}:#{uri.port}"
+          elsif (server = ::Capybara.current_session.server)
+            "http://#{server.host}:#{server.port}"
+          end
         end
       end
     end
