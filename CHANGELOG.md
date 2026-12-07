@@ -14,6 +14,7 @@ This file is intended to be modified using the [`changelog`](https://github.com/
 
 ### Fixed
 - Use headless Chrome/Selenium Manager for the test suite and remove legacy browser setup
+- Add patch in for Capybara to fix Chrome v158 compatibility issues
 
 ## [4.1.0] - 2026-07-03
 ### Changed
