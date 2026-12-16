@@ -12,7 +12,7 @@ if called_from_env_rb
   require File.expand_path("#{ENV.fetch('RAILS_ROOT')}/config/environment")
   require 'cucumber/rails/action_dispatch'
 
-  require 'rails/test_help'
+  # require 'rails/test_help'
   require 'active_support/test_case'
   require 'action_controller'
   require 'action_controller/test_case'
