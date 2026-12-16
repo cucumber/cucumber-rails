@@ -11,7 +11,55 @@ if called_from_env_rb
   ENV['RAILS_ROOT'] ||= File.expand_path("#{env_caller}/../..")
   require File.expand_path("#{ENV.fetch('RAILS_ROOT')}/config/environment")
   require 'cucumber/rails/action_dispatch'
-  require 'rails/test_help'
+
+  # require 'rails/test_help'
+  require 'active_support/test_case'
+  require 'action_controller'
+  require 'action_controller/test_case'
+  require 'action_dispatch/testing/integration'
+  require 'rails/generators/test_case'
+
+  if defined?(ActiveRecord::Base)
+    begin
+      ActiveRecord::Migration.maintain_test_schema!
+    rescue ActiveRecord::PendingMigrationError => e
+      puts e.to_s.strip
+      exit 1
+    end
+
+    ActiveSupport.on_load(:active_support_test_case) do
+      include ActiveRecord::TestDatabases
+      include ActiveRecord::TestFixtures
+
+      self.fixture_path = "#{Rails.root}/test/fixtures/"
+      self.file_fixture_path = fixture_path + "files"
+    end
+
+    ActiveSupport.on_load(:action_dispatch_integration_test) do
+      self.fixture_path = ActiveSupport::TestCase.fixture_path
+    end
+  else
+    ActiveSupport.on_load(:active_support_test_case) do
+      self.file_fixture_path = "#{Rails.root}/test/fixtures/files"
+    end
+  end
+
+  # :enddoc:
+
+  ActiveSupport.on_load(:action_controller_test_case) do
+    def before_setup # :nodoc:
+      @routes = Rails.application.routes
+      super
+    end
+  end
+
+  ActiveSupport.on_load(:action_dispatch_integration_test) do
+    def before_setup # :nodoc:
+      @routes = Rails.application.routes
+      super
+    end
+  end
+
   require 'cucumber/rails/world'
   require 'cucumber/rails/hooks'
   require 'cucumber/rails/capybara'
