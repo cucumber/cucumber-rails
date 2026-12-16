@@ -17,7 +17,7 @@ if called_from_env_rb
   require 'action_controller/test_case'
   require 'action_dispatch/testing/integration'
   require 'rails/generators/test_case'
-  
+
   require 'cucumber/rails/world'
   require 'cucumber/rails/hooks'
   require 'cucumber/rails/capybara'
